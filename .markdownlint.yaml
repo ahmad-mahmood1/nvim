@@ -1,0 +1,4 @@
+MD013: false # line-length
+MD032: false # blanks-around-lists
+MD036: false # no-emphasis-as-heading
+MD060: false # table-column-style
