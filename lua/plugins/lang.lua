@@ -19,14 +19,22 @@ return {
   {
     "neovim/nvim-lspconfig",
     opts = {
+      inlay_hints = { enabled = false },
       servers = {
+        vtsls = {
+          settings = {
+            vtsls = { autoUseWorkspaceTsdk = true },
+            typescript = {
+              preferences = { includePackageJsonAutoImports = "on" },
+              tsserver = { maxTsServerMemory = 4096 },
+            },
+          },
+        },
         angularls = {
           filetypes = { "typescript", "html", "htmlangular" },
           root_dir = require("lspconfig.util").root_pattern(
             "angular.json",
-            "nx.json",
-            "tsconfig.json",
-            "package.json"
+            "nx.json"
           ),
           on_new_config = function(new_config, root_dir)
             local mason_modules = fn.stdpath("data") .. "/mason/packages/angular-language-server/node_modules"
